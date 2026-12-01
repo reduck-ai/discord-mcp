@@ -3,7 +3,9 @@
 A Discord MCP server that posts as your own account, not as a bot. Bot-token MCPs reply as a bot and never see your DMs; selfbot MCPs ask for your user token. Reduck lets Claude, ChatGPT or Cursor read your servers and DMs, search history and reply as you, with no bot token, no user token and no password.
 
 - Product: Reduck MCP
-- Updated: 2026-10-22
+- Updated: 2026-11-30
+
+Reduck gives Claude or ChatGPT a Discord MCP that acts as your own account, with no bot or user token.
 
 ![One integration, every website](https://docs.reduck.ai/overview/one-integration-every-website.png)
 
@@ -13,7 +15,7 @@ A Discord MCP server that posts as your own account, not as a bot. Bot-token MCP
 
 ## Overview
 
-Reduck is a universal MCP (Model Context Protocol) server: it turns the websites you are signed in to into tools your agent can call, through browser automation in your own Chrome. For Discord, that is a virtual Discord MCP server. Claude, ChatGPT, Cursor or any other MCP client gets 18 Discord tools to list your servers, read channels, threads and DMs, search a server's history, and reply or post, as your own account.
+Claude, ChatGPT, Cursor or any other MCP client gets 18 Discord tools to list your servers, read channels, threads and DMs, search a server's history, and reply or post, as your own account.
 
 ## Why it's hard
 
@@ -61,7 +63,7 @@ Write:
 |---|---|---|
 | `post_message` | A new message in a channel | its url, the text |
 | `reply_to_message` | A reply to one message | its url, the text |
-| `send_dm` | A direct message to one user | their username, the text |
+| `send_dm` | A direct message to one user | their user id and username, the text |
 | `edit_message` | A new text for one of your own messages | its url, the text |
 | `delete_message` | The removal of one message | its channel's url, its id |
 | `add_reaction` | An emoji reaction, or its removal | the message url, the emoji |
@@ -80,7 +82,7 @@ Every script answers structured data: authors, timestamps, message urls and the 
 ## Search limits
 
 - One server per call. To search several, the agent lists your servers and searches each one.
-- Discord's search syntax works as in the app: plain words, `from:`, `in:`, `has:`, `before:`, `during:`.
+- Search takes plain words, and filters for authors, channels, mentions and content type (links, files, images). Operators such as `from:` or `in:` are not accepted: use the filters.
 - One page of up to 25 hits per call, newest first. The answer gives Discord's total count and says when more hits exist.
 - DMs are read, not searched with the search box: the agent reads the conversation and finds the passage.
 
